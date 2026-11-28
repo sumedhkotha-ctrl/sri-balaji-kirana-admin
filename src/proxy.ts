@@ -45,7 +45,18 @@ export async function proxy(request: NextRequest) {
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginRoute = pathname === "/admin/login";
 
-  // For public customer routes, do not make any network auth call
+  // In the Dedicated Admin Portal, redirect root "/" straight to admin dashboard or login
+  if (pathname === "/") {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) {
+      return NextResponse.redirect(new URL("/admin/dashboard", request.url));
+    }
+    return NextResponse.redirect(new URL("/admin/login", request.url));
+  }
+
+  // For other public customer routes, do not make any network auth call
   if (!isAdminRoute) {
     return response;
   }
@@ -90,5 +101,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/", "/admin/:path*"],
 };

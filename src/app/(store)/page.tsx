@@ -1,8 +1,7 @@
-import React from "react";
-import { HomePageContent } from "@/components/store/HomePageContent";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
-  return <HomePageContent />;
+  redirect("/admin/login");
 }
