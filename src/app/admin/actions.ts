@@ -35,6 +35,46 @@ async function requireAdmin() {
   return { ...admin, supabase };
 }
 
+export async function loginAdminAction(formData: FormData) {
+  const email = (formData.get("email") as string)?.trim();
+  const password = (formData.get("password") as string)?.trim();
+  const nextPath = (formData.get("next") as string) || "/admin/dashboard";
+
+  if (!email || !password) {
+    return { ok: false, error: "Please enter both email and password." };
+  }
+
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) {
+    return { ok: false, error: "Supabase client unavailable. Check environment variables." };
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  if (error || !data.user) {
+    return { ok: false, error: error?.message || "Invalid email or password." };
+  }
+
+  const { data: profile, error: profErr } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .single();
+
+  if (profErr || !profile || profile.role !== "admin") {
+    await supabase.auth.signOut();
+    return {
+      ok: false,
+      error: "Access denied. Only authorized shop owner accounts can enter the admin dashboard.",
+    };
+  }
+
+  return { ok: true, nextPath: nextPath.startsWith("/admin") ? nextPath : "/admin/dashboard" };
+}
+
 export async function logoutAdminAction() {
   const supabase = await createServerSupabaseClient();
   if (supabase) {

@@ -8,6 +8,7 @@ import { ArrowLeft, Loader2, Lock, ShieldAlert } from "lucide-react";
 import { BalajiBranding } from "@/components/brand/BalajiBranding";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { loginAdminAction } from "@/app/admin/actions";
 import { createClient } from "@/lib/supabase/client";
 import type { StoreSettings } from "@/types/database";
 
@@ -55,33 +56,29 @@ export function AdminLoginClient({
 
     setLoading(true);
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
+      // 1. Try server-side action to set auth cookie properly for SSR
+      const formData = new FormData();
+      formData.append("email", email.trim());
+      formData.append("password", password);
+      formData.append("next", nextPath);
 
-      if (error || !data.user) {
-        setErrorMessage(error?.message || "Invalid email or password.");
+      const serverRes = await loginAdminAction(formData);
+      if (!serverRes.ok) {
+        setErrorMessage(serverRes.error || "Invalid email or password.");
         return;
       }
 
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", data.user.id)
-        .single();
-
-      if (profileError || !profile || profile.role !== "admin") {
-        await supabase.auth.signOut();
-        setErrorMessage(
-          "Access denied. Only authorized shop owner accounts can enter the admin dashboard."
-        );
-        return;
+      // 2. Also authenticate browser client if available for client state
+      if (supabase) {
+        await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
       }
 
       toast.success(`Welcome back to ${settings.shop_name} Admin!`);
-      router.push(nextPath.startsWith("/admin") ? nextPath : "/admin/dashboard");
-      router.refresh();
+      // Use window.location.href to guarantee full cookie sync across proxy/middleware
+      window.location.href = serverRes.nextPath || "/admin/dashboard";
     } catch {
       setErrorMessage("Unable to sign in right now. Please try again.");
     } finally {
