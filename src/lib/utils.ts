@@ -137,8 +137,8 @@ export function getStoreFallbackSettings(): StoreSettings {
     tagline: "Your trusted neighborhood grocery store, serving Bhudevi Hills, Jagadgirigutta with everyday essentials.",
     description:
       "Fresh grains, pulses, cooking oils, spices, dairy, and daily household essentials sourced with care for your family in Bhudevi Hills, Jagadgirigutta.",
-    logo_url: "/images/sri-balaji-devotional.jpg",
-    balaji_image_url: "/images/sri-balaji-devotional.jpg",
+    logo_url: "/images/sri-balaji-logo.jpg",
+    balaji_image_url: "/images/sri-balaji-logo.jpg",
     whatsapp_number: "919390128224",
     contact_number: "+91 93901 28224",
     email: "orders@sribalajikirana.in",

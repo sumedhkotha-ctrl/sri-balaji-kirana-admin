@@ -239,13 +239,13 @@ describe("POST /api/orders server security and validation", () => {
     const res = await POST(req);
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json.totalAmount).toBe(336);
+    expect(json.totalAmount).toBe(366);
     expect(json.status).toBe("pending_whatsapp_confirmation");
     expect(json.whatsappUrl).toContain("https://wa.me/919876543210?text=");
     expect(insertOrderMock).toHaveBeenCalledWith(
       expect.objectContaining({
         status: "pending_whatsapp_confirmation",
-        total_amount: 336,
+        total_amount: 366,
       })
     );
   });

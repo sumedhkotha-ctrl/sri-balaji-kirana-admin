@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export const DEFAULT_BALAJI_IMAGE = "/images/sri-balaji-devotional.jpg";
+export const DEFAULT_BALAJI_IMAGE = "/images/sri-balaji-logo.jpg";
 
 interface BalajiBrandingProps {
   shopName?: string;

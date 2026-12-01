@@ -184,9 +184,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const totalAmount = Number(
+    const subtotalAmount = Number(
       verifiedItems.reduce((sum, item) => sum + item.subtotal, 0).toFixed(2)
     );
+    const deliveryFee =
+      input.fulfillmentType === "delivery" && subtotalAmount <= 999 ? 30 : 0;
+    const totalAmount = Number((subtotalAmount + deliveryFee).toFixed(2));
     const totalItemCount = verifiedItems.reduce(
       (sum, item) => sum + item.quantity,
       0

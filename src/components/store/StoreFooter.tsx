@@ -164,6 +164,14 @@ export function StoreFooter() {
         </div>
       </div>
 
+      {/* Delivery Policy Banner */}
+      <div className="border-t border-white/10 bg-[#113b28]">
+        <div className="mx-auto max-w-7xl px-4 py-3 text-center text-xs text-[#e4dcc8] sm:px-6">
+          <strong className="text-[#e5c158]">Free delivery on orders above ₹999.</strong>{" "}
+          We deliver around Budhavilas, Jadirgutta — for orders of ₹999 or less, a delivery fee of ₹30 applies (Cash on Delivery).
+        </div>
+      </div>
+
       {/* Bottom Copyright Bar */}
       <div className="border-t border-white/10 bg-[#0f3624]">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-2 px-4 py-4 text-xs text-[#c9bfa4] sm:px-6">
