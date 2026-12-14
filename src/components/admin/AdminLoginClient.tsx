@@ -89,14 +89,6 @@ export function AdminLoginClient({
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#faf6ec] to-[#f2e8cf] px-4 py-12">
       <div className="w-full max-w-md space-y-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14452f] hover:underline"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Customer Website
-        </Link>
-
         <div className="rounded-3xl border border-[#d4a017]/50 bg-white p-7 sm:p-8 shadow-xl space-y-6">
           <BalajiBranding
             shopName={settings.shop_name}
