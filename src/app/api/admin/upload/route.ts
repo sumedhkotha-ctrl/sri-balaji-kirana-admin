@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { getAuthenticatedAdmin } from "@/lib/supabase/admin-auth";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import {
+  createServerSupabaseClient,
+  createServiceRoleClient,
+} from "@/lib/supabase/server";
 
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
@@ -58,8 +61,9 @@ export async function POST(request: Request) {
       .toString(36)
       .slice(2, 8)}.${safeExt}`;
 
+    const storageClient = createServiceRoleClient() ?? supabase;
     const arrayBuffer = await file.arrayBuffer();
-    const { error: uploadError } = await supabase.storage
+    const { error: uploadError } = await storageClient.storage
       .from("store-assets")
       .upload(filePath, arrayBuffer, {
         contentType: file.type,

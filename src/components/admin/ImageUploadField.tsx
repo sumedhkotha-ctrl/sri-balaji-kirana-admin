@@ -39,10 +39,15 @@ export function ImageUploadField({
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        toast.error(data.error || "Image upload failed");
+        toast.error(
+          data.error ||
+            (res.status === 413
+              ? "Image is too large (max 4 MB)."
+              : `Image upload failed (${res.status})`)
+        );
         return;
       }
 
