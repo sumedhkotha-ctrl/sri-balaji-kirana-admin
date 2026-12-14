@@ -41,32 +41,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No image file provided" }, { status: 400 });
     }
 
-    if (!ALLOWED_TYPES.has(file.type)) {
-      return NextResponse.json(
-        { error: "Only JPG, PNG, and WebP images are supported." },
-        { status: 400 }
-      );
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json(
-        { error: "Image must be smaller than 5 MB." },
-        { status: 400 }
-      );
-    }
-
     const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const safeExt = ["jpg", "jpeg", "png", "webp"].includes(ext) ? ext : "jpg";
     const filePath = `${folder}/${Date.now()}-${Math.random()
       .toString(36)
-      .slice(2, 8)}.${safeExt}`;
+      .slice(2, 8)}.${ext}`;
 
     const storageClient = createServiceRoleClient() ?? supabase;
     const arrayBuffer = await file.arrayBuffer();
     const { error: uploadError } = await storageClient.storage
       .from("store-assets")
       .upload(filePath, arrayBuffer, {
-        contentType: file.type,
+        contentType: file.type || "application/octet-stream",
         upsert: false,
       });
 
